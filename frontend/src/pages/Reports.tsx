@@ -71,7 +71,7 @@ export const Reports: React.FC<ReportsProps> = ({
           <button
             onClick={handleDownloadCsv}
             disabled={isDownloading}
-            className="py-2 px-3.5 rounded-lg bg-[#F1F5F9] hover:bg-slate-200/80 dark:bg-[#162338] dark:hover:bg-[#1D2E49] text-slate-800 dark:text-slate-200 font-medium text-xs flex items-center gap-2 transition-colors disabled:opacity-50"
+            className="btn-secondary h-9 px-3.5 disabled:opacity-50"
           >
             <FileSpreadsheet className="w-4 h-4 text-blue-600 dark:text-blue-400" />
             <span>{isDownloading ? 'Exporting...' : 'Export CSV Matrix'}</span>
@@ -79,7 +79,7 @@ export const Reports: React.FC<ReportsProps> = ({
 
           <button
             onClick={() => window.print()}
-            className="py-2 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs flex items-center gap-2 transition-colors"
+            className="btn-primary h-9 px-4"
           >
             <Printer className="w-4 h-4" />
             <span>Print / Save PDF</span>
@@ -95,13 +95,13 @@ export const Reports: React.FC<ReportsProps> = ({
 
       {/* Printable Report Canvas */}
       <div className="panel-card p-6 sm:p-8 space-y-6 print:border-none print:p-0 print:bg-white print:text-black">
-        <div className="border-b border-slate-200/80 dark:border-slate-800 pb-5 print:border-gray-300">
+        <div className="border-b border-slate-200/80 dark:border-white/[0.06] pb-5 print:border-gray-300">
           <div className="flex flex-wrap justify-between items-start gap-4">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold block">
                 QFlow Operations Intelligence Briefing
               </span>
-              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">
                 {scenarioTitle} — Capacity &amp; Queue Performance Audit
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -121,7 +121,7 @@ export const Reports: React.FC<ReportsProps> = ({
 
         {/* Executive Summary */}
         <div className="space-y-2">
-          <h3 className="text-xs font-mono uppercase font-semibold text-slate-600 dark:text-slate-300 tracking-wider">
+          <h3 className="text-[11px] font-mono uppercase font-semibold text-slate-600 dark:text-slate-300 tracking-wider">
             1. Executive Summary
           </h3>
           <div className="panel-well p-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -132,12 +132,12 @@ export const Reports: React.FC<ReportsProps> = ({
 
         {/* Parameters Table */}
         <div className="space-y-2">
-          <h3 className="text-xs font-mono uppercase font-semibold text-slate-600 dark:text-slate-300 tracking-wider">
+          <h3 className="text-[11px] font-mono uppercase font-semibold text-slate-600 dark:text-slate-300 tracking-wider">
             2. System Parameters &amp; Steady-State Results
           </h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs font-mono num-tabular border border-slate-200/80 dark:border-slate-800 rounded-lg overflow-hidden">
-              <thead className="bg-[#F1F5F9] dark:bg-[#162338] text-slate-700 dark:text-slate-300">
+            <table className="w-full text-left text-xs font-mono num-tabular border border-slate-200/80 dark:border-white/[0.07] rounded-xl overflow-hidden">
+              <thead className="bg-slate-50/90 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300">
                 <tr>
                   <th className="py-2.5 px-3 font-sans">Metric</th>
                   <th className="py-2.5 px-3">Symbol</th>
@@ -145,7 +145,7 @@ export const Reports: React.FC<ReportsProps> = ({
                   <th className="py-2.5 px-3 font-sans">Operational Unit / Law</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 <tr>
                   <td className="py-2.5 px-3 font-sans font-medium text-slate-800 dark:text-slate-200">Arrival Rate</td>
                   <td className="py-2.5 px-3 text-blue-600 dark:text-blue-400"><MathSymbol symbol="\lambda" /></td>

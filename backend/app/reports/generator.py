@@ -33,14 +33,15 @@ def generate_audit_report(
             f"to achieve target performance."
         )
 
+    status_label = metrics.status.replace("_", " ").title()
     exec_summary = (
-        f"Operational evaluation of '{scenario_title}' at arrival rate lambda={params.lambda_rate:.1f}/hr, "
-        f"service rate mu={params.mu_rate:.1f}/hr/counter with c={params.c_servers} active channels. "
-        f"System state is {metrics.status} with traffic intensity rho={metrics.traffic_intensity_percent:.1f}%. "
+        f"Operational evaluation of '{scenario_title}' at arrival rate λ = {params.lambda_rate:.1f}/hr, "
+        f"service rate μ = {params.mu_rate:.1f}/hr/counter with c = {params.c_servers} active channels. "
+        f"System state is {status_label} with traffic intensity ρ = {metrics.traffic_intensity_percent:.1f}%. "
     )
     if metrics.is_stable:
         exec_summary += (
-            f"Expected average queue delay is {metrics.wq_minutes:.2f} minutes (L_q = {metrics.lq:.2f} customers waiting). "
+            f"Expected average queue delay is {metrics.wq_minutes:.2f} minutes (Lq = {metrics.lq:.2f} customers waiting). "
             f"Total throughput is {metrics.throughput:.1f} customers/hr."
         )
     else:

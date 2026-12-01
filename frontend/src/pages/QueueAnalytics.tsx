@@ -61,9 +61,9 @@ export const QueueAnalytics: React.FC<QueueAnalyticsProps> = ({
                     onChangeParams({ ...params, lambda_rate: Math.min(300, Math.max(0.5, val)) });
                   }
                 }}
-                className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 font-mono font-semibold num-tabular focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                className="field-input w-full h-9 pl-3 pr-16 font-mono font-semibold text-sm num-tabular"
               />
-              <span className="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">cust/hr</span>
+              <span className="absolute right-3 top-2.5 text-[11px] text-slate-400 font-mono">cust/hr</span>
             </div>
             <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">
               Mean Poisson arrival rate entering system
@@ -87,9 +87,9 @@ export const QueueAnalytics: React.FC<QueueAnalyticsProps> = ({
                     onChangeParams({ ...params, mu_rate: Math.min(200, Math.max(0.5, val)) });
                   }
                 }}
-                className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 font-mono font-semibold num-tabular focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                className="field-input w-full h-9 pl-3 pr-16 font-mono font-semibold text-sm num-tabular"
               />
-              <span className="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">cust/hr</span>
+              <span className="absolute right-3 top-2.5 text-[11px] text-slate-400 font-mono">cust/hr</span>
             </div>
             <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">
               Exponential service capacity per open counter
@@ -113,9 +113,9 @@ export const QueueAnalytics: React.FC<QueueAnalyticsProps> = ({
                     onChangeParams({ ...params, c_servers: Math.min(50, Math.max(1, Math.round(val))) });
                   }
                 }}
-                className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 font-mono font-semibold num-tabular focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                className="field-input w-full h-9 pl-3 pr-20 font-mono font-semibold text-sm num-tabular"
               />
-              <span className="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">channels</span>
+              <span className="absolute right-3 top-2.5 text-[11px] text-slate-400 font-mono">channels</span>
             </div>
             <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">
               Parallel FCFS service stations
@@ -159,96 +159,96 @@ export const QueueAnalytics: React.FC<QueueAnalyticsProps> = ({
 
       {/* Primary Steady-State Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 num-tabular">
-        <div className="panel-card p-5 space-y-1">
+        <div className="panel-card p-5 space-y-1.5">
           <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
             <span>Traffic Intensity (<MathSymbol symbol="\rho" />)</span>
             <MathSymbol symbol="\lambda / (c\mu)" className="text-blue-600 dark:text-blue-400 text-[11px]" />
           </div>
-          <div className="text-2xl font-bold font-mono text-slate-900 dark:text-white">
+          <div className="text-[26px] leading-tight font-bold font-mono tracking-tight text-slate-900 dark:text-white">
             {metrics.traffic_intensity.toFixed(4)}
           </div>
           <div className={`text-xs font-mono font-medium ${metrics.traffic_intensity < 1 ? 'text-teal-700 dark:text-teal-300' : 'text-rose-600 dark:text-rose-400'}`}>
             {metrics.traffic_intensity_percent.toFixed(1)}% utilization
           </div>
-          <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
             Steady-state requires &rho; &lt; 1.
           </p>
         </div>
 
-        <div className="panel-card p-5 space-y-1">
+        <div className="panel-card p-5 space-y-1.5">
           <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
             <span>Empty System Prob (<MathSymbol symbol="P_0" />)</span>
             <MathSymbol symbol="P_0" className="text-blue-600 dark:text-blue-400 text-[11px]" />
           </div>
-          <div className="text-2xl font-bold font-mono text-slate-900 dark:text-white">
+          <div className="text-[26px] leading-tight font-bold font-mono tracking-tight text-slate-900 dark:text-white">
             {metrics.p0 !== null ? `${(metrics.p0 * 100).toFixed(2)}%` : '0.00%'}
           </div>
           <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">
             {metrics.p0 !== null ? `p₀ = ${metrics.p0.toFixed(4)}` : 'System never empties'}
           </div>
-          <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
             Probability of zero customers in facility.
           </p>
         </div>
 
-        <div className="panel-card p-5 space-y-1">
+        <div className="panel-card p-5 space-y-1.5">
           <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
             <span>Delay Probability</span>
             <MathSymbol symbol="P(W > 0)" className="text-blue-600 dark:text-blue-400 text-[11px]" />
           </div>
-          <div className="text-2xl font-bold font-mono text-amber-600 dark:text-amber-400">
+          <div className="text-[26px] leading-tight font-bold font-mono tracking-tight text-amber-600 dark:text-amber-400">
             {metrics.erlang_c !== null ? `${(metrics.erlang_c * 100).toFixed(1)}%` : '100.0%'}
           </div>
           <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">Erlang C Function</div>
-          <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
             Probability all {params.c_servers} counters are occupied.
           </p>
         </div>
 
-        <div className="panel-card p-5 space-y-1">
+        <div className="panel-card p-5 space-y-1.5">
           <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
             <span>Avg Queue Wait</span>
             <MathSymbol symbol="W_q = L_q / \lambda" className="text-blue-600 dark:text-blue-400 text-[11px]" />
           </div>
-          <div className="text-2xl font-bold font-mono text-blue-700 dark:text-blue-300">
+          <div className="text-[26px] leading-tight font-bold font-mono tracking-tight text-blue-700 dark:text-blue-300">
             {metrics.wq_minutes !== null ? `${metrics.wq_minutes.toFixed(2)} min` : 'Unbounded'}
           </div>
           <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">
             {metrics.wq_hours !== null ? `${metrics.wq_hours.toFixed(5)} hrs` : 'Infinite delay'}
           </div>
-          <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
             Expected delay before service commences.
           </p>
         </div>
       </div>
 
-      {/* Secondary Little's Law Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 num-tabular">
-        <div className="panel-card px-4 py-3.5">
+      {/* Secondary Little's Law Strip — Unified hairline strip */}
+      <div className="panel-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-white/[0.06] num-tabular">
+        <div className="px-5 py-4 space-y-1">
           <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
             Queue Length (<MathSymbol symbol="L_q" />)
           </span>
-          <span className="text-lg font-semibold font-mono text-slate-900 dark:text-white">
+          <span className="text-lg font-semibold font-mono text-slate-900 dark:text-white block">
             {metrics.lq !== null ? `${metrics.lq.toFixed(2)} cust` : '∞'}
           </span>
           <span className="text-[11px] text-slate-400 block">Waiting line population</span>
         </div>
 
-        <div className="panel-card px-4 py-3.5">
+        <div className="px-5 py-4 space-y-1">
           <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
             System Population (<span className="font-mono">L</span>)
           </span>
-          <span className="text-lg font-semibold font-mono text-slate-900 dark:text-white">
+          <span className="text-lg font-semibold font-mono text-slate-900 dark:text-white block">
             {metrics.l !== null ? `${metrics.l.toFixed(2)} cust` : '∞'}
           </span>
           <span className="text-[11px] text-slate-400 block">Queue + in active service</span>
         </div>
 
-        <div className="panel-card px-4 py-3.5">
+        <div className="px-5 py-4 space-y-1">
           <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
             Total System Time (<span className="font-mono">W</span>)
           </span>
-          <span className="text-lg font-semibold font-mono text-slate-900 dark:text-white">
+          <span className="text-lg font-semibold font-mono text-slate-900 dark:text-white block">
             {metrics.w_minutes !== null ? `${metrics.w_minutes.toFixed(2)} min` : '∞'}
           </span>
           <span className="text-[11px] text-slate-400 block">
@@ -256,11 +256,11 @@ export const QueueAnalytics: React.FC<QueueAnalyticsProps> = ({
           </span>
         </div>
 
-        <div className="panel-card px-4 py-3.5">
+        <div className="px-5 py-4 space-y-1">
           <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
             Total Capacity (<MathSymbol symbol="c \cdot \mu" />)
           </span>
-          <span className="text-lg font-semibold font-mono text-teal-700 dark:text-teal-300">
+          <span className="text-lg font-semibold font-mono text-teal-700 dark:text-teal-300 block">
             {metrics.total_capacity.toFixed(1)} /hr
           </span>
           <span className="text-[11px] text-slate-400 block">Aggregate service ceiling</span>
@@ -268,9 +268,9 @@ export const QueueAnalytics: React.FC<QueueAnalyticsProps> = ({
       </div>
 
       {/* Counter Count Sensitivity Strip */}
-      <div className="panel-card p-5 sm:p-6 space-y-3">
+      <div className="panel-card p-5 sm:p-6 space-y-3.5">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
             Counter Sensitivity Neighborhood
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -280,44 +280,44 @@ export const QueueAnalytics: React.FC<QueueAnalyticsProps> = ({
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono num-tabular">
-            <thead className="bg-[#F1F5F9] dark:bg-[#162338] text-slate-600 dark:text-slate-300">
+            <thead className="bg-slate-50/90 dark:bg-white/[0.03] text-slate-600 dark:text-slate-300">
               <tr>
-                <th className="py-2 px-3 rounded-tl-lg">Counters (c)</th>
-                <th className="py-2 px-3">Utilization (&rho;)</th>
-                <th className="py-2 px-3">Erlang C</th>
-                <th className="py-2 px-3">Queue (<MathSymbol symbol="L_q" />)</th>
-                <th className="py-2 px-3">Avg Wait (<MathSymbol symbol="W_q" />)</th>
-                <th className="py-2 px-3 rounded-tr-lg">Action</th>
+                <th className="py-2.5 px-3 rounded-tl-lg">Counters (c)</th>
+                <th className="py-2.5 px-3">Utilization (&rho;)</th>
+                <th className="py-2.5 px-3">Erlang C</th>
+                <th className="py-2.5 px-3">Queue (<MathSymbol symbol="L_q" />)</th>
+                <th className="py-2.5 px-3">Avg Wait (<MathSymbol symbol="W_q" />)</th>
+                <th className="py-2.5 px-3 rounded-tr-lg">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {sensitivityRows.map((row) => {
                 const isSelected = row.c_servers === params.c_servers;
                 return (
                   <tr
                     key={row.c_servers}
-                    className={isSelected ? 'bg-blue-50/70 dark:bg-blue-950/30 font-semibold' : 'hover:bg-slate-50/80 dark:hover:bg-[#162338]/50'}
+                    className={isSelected ? 'bg-blue-50/70 dark:bg-blue-500/[0.08] font-semibold' : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.02]'}
                   >
-                    <td className="py-2 px-3 text-slate-900 dark:text-slate-100">
+                    <td className="py-2.5 px-3 text-slate-900 dark:text-slate-100">
                       {row.c_servers} {isSelected && <span className="text-[10px] text-blue-600 dark:text-blue-400 ml-1">(Active)</span>}
                     </td>
-                    <td className={`py-2 px-3 ${row.is_stable ? 'text-slate-700 dark:text-slate-300' : 'text-rose-600 dark:text-rose-400'}`}>
+                    <td className={`py-2.5 px-3 ${row.is_stable ? 'text-slate-700 dark:text-slate-300' : 'text-rose-600 dark:text-rose-400'}`}>
                       {row.traffic_intensity_percent.toFixed(1)}%
                     </td>
-                    <td className="py-2 px-3 text-slate-700 dark:text-slate-300">
+                    <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">
                       {row.erlang_c !== null ? `${(row.erlang_c * 100).toFixed(1)}%` : '100%'}
                     </td>
-                    <td className="py-2 px-3 text-slate-700 dark:text-slate-300">
+                    <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">
                       {row.lq !== null ? row.lq.toFixed(2) : '∞'}
                     </td>
-                    <td className="py-2 px-3 text-slate-900 dark:text-slate-100">
+                    <td className="py-2.5 px-3 text-slate-900 dark:text-slate-100">
                       {row.wq_minutes !== null ? `${row.wq_minutes.toFixed(2)} min` : 'Unstable'}
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2.5 px-3">
                       {!isSelected && (
                         <button
                           onClick={() => onApplyMinCounters(row.c_servers)}
-                          className="px-2 py-1 rounded bg-[#F1F5F9] hover:bg-slate-200 dark:bg-[#162338] dark:hover:bg-[#1D2E49] text-slate-700 dark:text-slate-200 text-[11px]"
+                          className="btn-secondary h-7 px-2.5 text-[11px]"
                         >
                           Use {row.c_servers}c
                         </button>
@@ -333,10 +333,10 @@ export const QueueAnalytics: React.FC<QueueAnalyticsProps> = ({
 
       {/* Expandable Step-by-Step Mathematical Derivations */}
       <div className="panel-card p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100 dark:border-white/[0.06]">
           <div className="flex items-center gap-2">
             <Sigma className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Step-by-Step Numerical Derivations
             </h3>
           </div>

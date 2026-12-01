@@ -1,5 +1,5 @@
 import React from 'react';
-import { LucideIcon, Info } from 'lucide-react';
+import { LucideIcon } from 'lucide-react';
 import { MathSymbol } from './MathSymbol';
 
 interface MetricCardProps {
@@ -27,29 +27,34 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 }) => {
   const statusStyles = {
     normal: {
-      accent: 'bg-slate-300 dark:bg-slate-600',
-      iconBg: 'bg-slate-100 text-slate-600 dark:bg-[#162338] dark:text-slate-300',
-      valueColor: 'text-slate-900 dark:text-slate-100'
+      dot: 'bg-slate-400',
+      iconColor: 'text-slate-500 dark:text-slate-400',
+      iconBg: 'bg-slate-100/80 dark:bg-white/[0.05]',
+      valueColor: 'text-slate-900 dark:text-slate-50'
     },
     good: {
-      accent: 'bg-teal-500',
-      iconBg: 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300',
+      dot: 'bg-teal-500',
+      iconColor: 'text-teal-600 dark:text-teal-400',
+      iconBg: 'bg-teal-500/10',
       valueColor: 'text-teal-700 dark:text-teal-300'
     },
     warning: {
-      accent: 'bg-amber-500',
-      iconBg: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+      dot: 'bg-amber-500',
+      iconColor: 'text-amber-600 dark:text-amber-400',
+      iconBg: 'bg-amber-500/10',
       valueColor: 'text-amber-700 dark:text-amber-300'
     },
     danger: {
-      accent: 'bg-rose-500',
-      iconBg: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+      dot: 'bg-rose-500',
+      iconColor: 'text-rose-600 dark:text-rose-400',
+      iconBg: 'bg-rose-500/10',
       valueColor: 'text-rose-700 dark:text-rose-300'
     },
     info: {
-      accent: 'bg-blue-500',
-      iconBg: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-300',
-      valueColor: 'text-blue-700 dark:text-blue-300'
+      dot: 'bg-blue-500',
+      iconColor: 'text-blue-600 dark:text-blue-400',
+      iconBg: 'bg-blue-500/10',
+      valueColor: 'text-slate-900 dark:text-slate-50'
     }
   };
 
@@ -57,76 +62,74 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
   if (tier === 'secondary') {
     return (
-      <div
-        className="panel-card px-4 py-3.5 flex items-center justify-between gap-3 group relative"
-        title={description}
-      >
+      <div className="px-5 py-3.5 flex items-center justify-between gap-3 min-w-0" title={description}>
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
             <span className="truncate">{label}</span>
             {formulaSymbol && (
               <MathSymbol
                 symbol={formulaSymbol}
-                className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#162338] px-1.5 py-0.5 rounded"
+                className="text-[10px] text-slate-400 dark:text-slate-500 font-medium"
               />
             )}
           </div>
-          <div className="flex items-baseline gap-1.5 mt-1">
-            <span className={`text-lg font-semibold tracking-tight num-tabular ${currentStyle.valueColor}`}>
+          <div className="flex items-baseline gap-1 mt-1">
+            <span className="text-[17px] font-semibold tracking-tight num-tabular text-slate-900 dark:text-slate-100">
               {value}
             </span>
-            {unit && <span className="text-xs text-slate-500 dark:text-slate-400">{unit}</span>}
+            {unit && <span className="text-[11px] text-slate-500 dark:text-slate-400">{unit}</span>}
           </div>
           {subValue && (
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">{subValue}</div>
+            <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 truncate num-tabular">
+              {subValue}
+            </div>
           )}
         </div>
 
-        <div className={`p-2 rounded-lg flex-shrink-0 ${currentStyle.iconBg}`}>
-          <Icon className="w-4 h-4" aria-hidden="true" />
+        <div className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 ${currentStyle.iconBg} ${currentStyle.iconColor}`}>
+          <Icon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="panel-card p-5 flex flex-col justify-between relative overflow-hidden group">
-      <div className={`absolute top-0 left-0 right-0 h-0.5 ${currentStyle.accent} opacity-75`} />
-      <div className="flex items-start justify-between gap-2 mb-3">
+    <div className="panel-card panel-interactive p-5 flex flex-col h-full">
+      <div className="flex items-center justify-between gap-2 mb-3.5">
         <div className="flex items-center gap-2 min-w-0">
+          <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${currentStyle.dot}`} aria-hidden="true" />
           <span className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
             {label}
           </span>
           {formulaSymbol && (
             <MathSymbol
               symbol={formulaSymbol}
-              className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#162338] text-blue-600 dark:text-blue-300 font-medium flex-shrink-0"
+              className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100/90 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 font-medium flex-shrink-0"
             />
           )}
         </div>
-        <div className={`p-2 rounded-lg flex-shrink-0 ${currentStyle.iconBg}`}>
-          <Icon className="w-4 h-4" aria-hidden="true" />
+        <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${currentStyle.iconBg} ${currentStyle.iconColor}`}>
+          <Icon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
         </div>
       </div>
 
-      <div>
+      <div className="mb-3">
         <div className="flex items-baseline gap-1.5">
-          <span className={`text-2xl sm:text-[26px] font-bold tracking-tight num-tabular ${currentStyle.valueColor}`}>
+          <span className={`text-[28px] leading-none font-semibold tracking-tight num-tabular ${currentStyle.valueColor}`}>
             {value}
           </span>
           {unit && <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">{unit}</span>}
         </div>
         {subValue && (
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 num-tabular">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 num-tabular">
             {subValue}
           </div>
         )}
       </div>
 
       {description && (
-        <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed flex items-start gap-1.5">
-          <Info className="w-3.5 h-3.5 text-slate-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{description}</span>
+        <div className="mt-auto pt-3 border-t border-slate-100 dark:border-white/[0.06] text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          {description}
         </div>
       )}
     </div>

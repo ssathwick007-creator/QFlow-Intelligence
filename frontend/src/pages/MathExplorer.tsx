@@ -119,23 +119,19 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
           </p>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#F1F5F9] dark:bg-[#162338] p-1 rounded-lg text-xs font-medium">
+        <div className="segmented-track">
           <button
             onClick={() => setActiveTab('linear_algebra')}
-            className={`px-3 py-1.5 rounded-md transition-colors ${
-              activeTab === 'linear_algebra'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            className={`segmented-item ${
+              activeTab === 'linear_algebra' ? 'segmented-item-active' : ''
             }`}
           >
             Linear Algebra (Ax &ge; d)
           </button>
           <button
             onClick={() => setActiveTab('probability')}
-            className={`px-3 py-1.5 rounded-md transition-colors ${
-              activeTab === 'probability'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            className={`segmented-item ${
+              activeTab === 'probability' ? 'segmented-item-active' : ''
             }`}
           >
             Probability &amp; Markov Chains
@@ -146,7 +142,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
       {/* Tab 1: Linear Algebra Resource Allocation */}
       {activeTab === 'linear_algebra' && (
         <div className="space-y-6">
-          <div className="panel-card p-4 bg-blue-50/50 dark:bg-blue-950/20 border-blue-200/80 dark:border-blue-900/50 text-xs text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-3">
+          <div className="panel-card p-4 bg-blue-50/50 dark:bg-blue-500/[0.06] border-blue-200/80 dark:border-blue-500/20 text-xs text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-3">
             <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
             <div>
               <strong className="text-slate-900 dark:text-white">Model Separation: </strong>
@@ -157,9 +153,9 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
           </div>
 
           <div className="panel-card p-5 sm:p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                   Interactive Capacity Matrix System: Ax &ge; d
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -182,7 +178,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                 )}
                 <button
                   onClick={() => setLaRequest(DEFAULT_LA_REQUEST)}
-                  className="px-2.5 py-1 rounded-md bg-[#F1F5F9] hover:bg-slate-200 dark:bg-[#162338] dark:hover:bg-[#1D2E49] text-slate-700 dark:text-slate-200 font-sans font-medium flex items-center gap-1"
+                  className="btn-secondary h-7 px-2.5 text-[11px] font-sans"
                 >
                   <RotateCcw className="w-3 h-3" /> Reset
                 </button>
@@ -199,12 +195,12 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
               {/* Matrix A */}
               <div className="lg:col-span-6 space-y-2">
                 <span className="text-xs font-mono text-slate-600 dark:text-slate-300 block font-semibold">
-                  Capacity Matrix A (3 &times; 3) [cust/hr per counter]
+                  Capacity Matrix A ({laRequest.capacity_matrix.length} &times; {laRequest.capacity_matrix[0]?.length ?? 0}) [cust/hr per counter]
                 </span>
                 <div className="panel-well p-3.5 overflow-x-auto">
                   <table className="w-full text-xs font-mono num-tabular">
                     <thead>
-                      <tr className="text-slate-500 dark:text-slate-400 border-b border-slate-200/70 dark:border-slate-700/60">
+                      <tr className="text-slate-500 dark:text-slate-400 border-b border-slate-200/70 dark:border-white/[0.06]">
                         <th className="py-2 px-2 text-left font-sans">Dept \ Type</th>
                         {laRequest.counter_type_names.map((name, j) => (
                           <th key={j} className="py-2 px-2 text-center text-[11px] text-blue-600 dark:text-blue-300">
@@ -213,7 +209,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200/60 dark:divide-slate-800/60">
+                    <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                       {laRequest.capacity_matrix.map((row, i) => (
                         <tr key={i}>
                           <td className="py-2 px-2 text-slate-800 dark:text-slate-200 font-sans font-medium text-[11px]">
@@ -228,7 +224,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                                 aria-label={`${laRequest.department_names[i]} ${laRequest.counter_type_names[j]}`}
                                 value={cell}
                                 onChange={(e) => handleMatrixCellChange(i, j, Number(e.target.value) || 0)}
-                                className="w-14 bg-white dark:bg-[#0B1220] border border-slate-200/80 dark:border-slate-700/80 rounded-md px-1.5 py-1 text-center text-slate-900 dark:text-white font-semibold"
+                                className="field-input w-14 h-8 px-1.5 text-center font-semibold bg-white dark:bg-[#090E1A]"
                               />
                             </td>
                           ))}
@@ -248,9 +244,9 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                 <span className="text-xs font-mono text-slate-600 dark:text-slate-300 block font-semibold">
                   Solution x*
                 </span>
-                <div className="p-3 rounded-lg bg-blue-50/60 dark:bg-blue-950/25 border border-blue-200/70 dark:border-blue-800/50 text-xs font-mono space-y-2 text-center num-tabular">
+                <div className="p-3 rounded-xl bg-blue-50/60 dark:bg-blue-500/[0.07] border border-blue-200/70 dark:border-blue-500/20 text-xs font-mono space-y-2 text-center num-tabular">
                   {laRequest.counter_type_names.map((name, j) => (
-                    <div key={j} className="p-2 rounded-md bg-white dark:bg-[#111C2E]">
+                    <div key={j} className="p-2 rounded-lg bg-white dark:bg-[#0F172A] border border-slate-200/60 dark:border-white/[0.06]">
                       <span className="text-[10px] font-sans text-slate-500 dark:text-slate-400 block truncate">
                         {name}
                       </span>
@@ -273,7 +269,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                 </span>
                 <div className="panel-well p-3 text-xs font-mono space-y-2 text-center num-tabular">
                   {laRequest.department_names.map((name, i) => (
-                    <div key={i} className="p-2 rounded-md bg-white dark:bg-[#111C2E]">
+                    <div key={i} className="p-2 rounded-lg bg-white dark:bg-[#0F172A] border border-slate-200/60 dark:border-white/[0.06]">
                       <span className="text-[10px] font-sans text-slate-500 dark:text-slate-400 block truncate">
                         {name}
                       </span>
@@ -282,7 +278,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                         min="0"
                         value={laRequest.demand_vector[i]}
                         onChange={(e) => handleDemandChange(i, Number(e.target.value) || 0)}
-                        className="w-16 bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded px-1.5 py-0.5 text-center text-amber-700 dark:text-amber-300 font-semibold mt-1"
+                        className="field-input w-16 h-7 px-1.5 text-center text-amber-700 dark:text-amber-300 font-semibold mt-1"
                       />
                     </div>
                   ))}
@@ -291,7 +287,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
             </div>
 
             {/* Cost Vector & Upper Bounds */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs font-mono num-tabular">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-100 dark:border-white/[0.06] text-xs font-mono num-tabular">
               {laRequest.counter_type_names.map((name, j) => (
                 <div key={j} className="panel-well p-3 flex items-center justify-between gap-2">
                   <span className="font-sans font-medium text-slate-700 dark:text-slate-300 truncate">{name}</span>
@@ -304,7 +300,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                         step="5"
                         value={laRequest.cost_per_counter_vector[j]}
                         onChange={(e) => handleCostChange(j, Number(e.target.value) || 0)}
-                        className="w-12 ml-0.5 bg-white dark:bg-[#0B1220] border border-slate-200/80 dark:border-slate-700 rounded px-1 py-0.5 text-center text-slate-900 dark:text-white"
+                        className="field-input w-12 h-7 ml-1 px-1 text-center bg-white dark:bg-[#090E1A]"
                       />
                     </label>
                     <label className="text-[11px] text-slate-400">
@@ -315,7 +311,7 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                         max="50"
                         value={(laRequest.max_counters_per_type ?? [10, 8, 12])[j]}
                         onChange={(e) => handleMaxCounterChange(j, Number(e.target.value) || 0)}
-                        className="w-11 ml-1 bg-white dark:bg-[#0B1220] border border-slate-200/80 dark:border-slate-700 rounded px-1 py-0.5 text-center text-slate-900 dark:text-white"
+                        className="field-input w-11 h-7 ml-1 px-1 text-center bg-white dark:bg-[#090E1A]"
                       />
                     </label>
                   </div>
@@ -325,20 +321,20 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
 
             {/* Departmental Balance Verification */}
             {laResponse && (
-              <div className="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono num-tabular">
-                  <div className="panel-well p-3.5">
+              <div className="space-y-4 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
+                <div className="panel-well grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/70 dark:divide-white/[0.06] text-xs font-mono num-tabular">
+                  <div className="p-4">
                     <span className="text-[11px] font-sans text-slate-500 block">Minimum Hourly Cost</span>
-                    <span className="text-xl font-bold text-slate-900 dark:text-white">
+                    <span className="text-xl font-bold text-slate-900 dark:text-white block mt-0.5">
                       ${laResponse.total_cost.toFixed(0)}/hr
                     </span>
                     <span className="text-[11px] text-slate-400 block mt-0.5">Objective: min cᵀx</span>
                   </div>
 
-                  <div className="panel-well p-3.5">
+                  <div className="p-4">
                     <span className="text-[11px] font-sans text-slate-500 block">Feasibility (Ax &ge; d)</span>
                     <span
-                      className={`text-lg font-bold ${
+                      className={`text-lg font-bold block mt-0.5 ${
                         laResponse.is_all_demand_satisfied
                           ? 'text-teal-700 dark:text-teal-300'
                           : 'text-rose-600 dark:text-rose-400'
@@ -353,9 +349,9 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                     </span>
                   </div>
 
-                  <div className="panel-well p-3.5">
+                  <div className="p-4">
                     <span className="text-[11px] font-sans text-slate-500 block">Slack Vector (Ax &minus; d)</span>
-                    <span className="text-sm font-semibold text-blue-700 dark:text-blue-300">
+                    <span className="text-sm font-semibold text-blue-700 dark:text-blue-300 block mt-1">
                       [{laResponse.slack_vector.map((s) => `${s >= 0 ? '+' : ''}${s.toFixed(1)}`).join(', ')}]
                     </span>
                     <span className="text-[11px] text-slate-400 block mt-0.5">Surplus / deficit per dept (/hr)</span>
@@ -372,38 +368,47 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
         <div className="space-y-6">
           {/* Live Application Parameter Connection + Congestion Knee Curve */}
           <div className="panel-card p-5 sm:p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                   Live Non-Linear Congestion Knee (<MathSymbol symbol="\rho" /> &rarr; <MathSymbol symbol="W_q" />)
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   Holding <MathSymbol symbol="\mu" /> = {params.mu_rate}/hr and c = {params.c_servers} counters fixed while varying utilization <MathSymbol symbol="\rho" />
                 </p>
               </div>
-              <div className="text-xs font-mono num-tabular px-2.5 py-1 rounded-md bg-[#F1F5F9] dark:bg-[#162338] text-slate-700 dark:text-slate-200">
+              <div className="panel-well text-xs font-mono num-tabular px-3 py-1.5 text-slate-700 dark:text-slate-200">
                 Active Operating Point: &rho; = {metrics.traffic_intensity_percent.toFixed(1)}% &rarr;{' '}
                 {metrics.wq_minutes !== null ? `${metrics.wq_minutes.toFixed(2)}m` : '∞'}
               </div>
             </div>
 
-            <div className="h-60 w-full">
+            <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={kneeCurveData} margin={{ top: 10, right: 14, left: -12, bottom: 0 }}>
+                <AreaChart data={kneeCurveData} margin={{ top: 14, right: 16, left: 0, bottom: 4 }}>
                   <defs>
                     <linearGradient id="kneeFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.28} />
+                      <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.22} />
                       <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.16)" vertical={false} />
-                  <XAxis dataKey="utilPct" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} unit="%" />
-                  <YAxis stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} unit="m" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.12)" vertical={false} />
+                  <XAxis
+                    type="number"
+                    domain={[15, 95]}
+                    dataKey="utilPct"
+                    stroke="#64748B"
+                    fontSize={11}
+                    tickLine={false}
+                    axisLine={false}
+                    unit="%"
+                  />
+                  <YAxis width={44} stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} unit="m" />
                   <Tooltip
                     content={({ active, payload, label }) => {
                       if (!active || !payload || !payload.length) return null;
                       return (
-                        <div className="bg-white/95 dark:bg-[#111C2E]/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 rounded-lg p-2.5 shadow-lg text-xs font-mono num-tabular">
+                        <div className="bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-2.5 shadow-lg text-xs font-mono num-tabular">
                           <div className="text-slate-500 dark:text-slate-400">Utilization: {label}%</div>
                           <div className="text-blue-600 dark:text-blue-300 font-semibold">
                             Expected Wq: {payload[0].value} min
@@ -412,9 +417,9 @@ export const MathExplorer: React.FC<MathExplorerProps> = ({ params, metrics }) =
                       );
                     }}
                   />
-                  <Area type="monotone" dataKey="wqMinutes" stroke="#3B82F6" strokeWidth={2} fill="url(#kneeFill)" />
+                  <Area isAnimationActive={false} type="monotone" dataKey="wqMinutes" stroke="#3B82F6" strokeWidth={2} fill="url(#kneeFill)" />
                   <ReferenceLine
-                    x={Math.min(95, Math.round(metrics.traffic_intensity_percent / 5) * 5)}
+                    x={Math.max(15, Math.min(95, Number(metrics.traffic_intensity_percent.toFixed(1))))}
                     stroke="#D97706"
                     strokeDasharray="4 4"
                     label={{ value: 'Current', position: 'top', fill: '#D97706', fontSize: 10 }}

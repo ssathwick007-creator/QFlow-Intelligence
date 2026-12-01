@@ -52,19 +52,19 @@ export const TradeoffChart: React.FC<TradeoffChartProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-            Capacity vs. Economic Cost Trade-Off Curve
+            Capacity vs. Cost Trade-Off Curve
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Combined hourly staffing + waiting penalty ($/hr) compared against average delay (min)
+            Combined hourly staffing + waiting penalty ($/hr) vs. average delay (min)
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 text-xs font-mono num-tabular">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">
+        <div className="flex items-center gap-3 text-xs font-mono num-tabular">
+          <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
             <span className="w-2 h-2 rounded-full bg-amber-500" />
             Current: {currentCounters}c
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/60 font-semibold">
+          <span className="inline-flex items-center gap-1.5 text-teal-700 dark:text-teal-300 font-semibold">
             <span className="w-2 h-2 rounded-full bg-teal-500" />
             Optimal: {recommendedCounters}c
           </span>
@@ -73,22 +73,16 @@ export const TradeoffChart: React.FC<TradeoffChartProps> = ({
 
       <div className="h-[290px] w-full pt-1">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={chartData} margin={{ top: 16, right: 16, left: 0, bottom: 4 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.16)" vertical={false} />
+          <ComposedChart data={chartData} margin={{ top: 18, right: 12, left: 4, bottom: 4 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.12)" vertical={false} />
 
             <XAxis dataKey="servers" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
 
-            <YAxis
-              yAxisId="left"
-              stroke="#D97706"
-              fontSize={11}
-              tickLine={false}
-              axisLine={false}
-              unit="m"
-            />
+            <YAxis yAxisId="left" width={46} stroke="#D97706" fontSize={11} tickLine={false} axisLine={false} unit="m" />
 
             <YAxis
               yAxisId="right"
+              width={52}
               orientation="right"
               stroke="#3B82F6"
               fontSize={11}
@@ -101,8 +95,8 @@ export const TradeoffChart: React.FC<TradeoffChartProps> = ({
               content={({ active, payload, label }) => {
                 if (!active || !payload || !payload.length) return null;
                 return (
-                  <div className="bg-white/95 dark:bg-[#111C2E]/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 rounded-lg p-3 shadow-lg text-xs num-tabular">
-                    <div className="text-slate-500 dark:text-slate-400 font-medium mb-1.5 pb-1 border-b border-slate-200/70 dark:border-slate-700/60">
+                  <div className="bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.1] rounded-lg p-3 shadow-lg text-xs num-tabular">
+                    <div className="text-slate-500 dark:text-slate-400 font-medium mb-1.5 pb-1 border-b border-slate-200/60 dark:border-white/[0.08]">
                       Allocation: {label} Counters
                     </div>
                     <div className="space-y-1">
@@ -128,15 +122,17 @@ export const TradeoffChart: React.FC<TradeoffChartProps> = ({
             <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} iconType="circle" />
 
             <Bar
+              isAnimationActive={false}
               yAxisId="right"
               dataKey="totalCost"
               name="Total Hourly Cost ($/hr)"
               fill="#3B82F6"
-              opacity={0.6}
+              opacity={0.5}
               radius={[4, 4, 0, 0]}
             />
 
             <Line
+              isAnimationActive={false}
               yAxisId="left"
               type="monotone"
               dataKey="waitTime"
@@ -165,13 +161,13 @@ export const TradeoffChart: React.FC<TradeoffChartProps> = ({
             <ReferenceLine
               yAxisId="left"
               x={`${recommendedCounters}c`}
-              stroke="#0F766E"
+              stroke="#0D9488"
               strokeDasharray="4 4"
               strokeWidth={2}
               label={{
                 value: 'Optimal',
                 position: 'top',
-                fill: '#0F766E',
+                fill: '#0D9488',
                 fontSize: 10,
                 fontWeight: 600
               }}

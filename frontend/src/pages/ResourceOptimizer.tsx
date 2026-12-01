@@ -36,31 +36,27 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
     <div className="space-y-6">
       {/* Demand & Staffing Bounds + SLA Criteria */}
       <div className="panel-card p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Optimization Criteria, Demand &amp; Constraints
             </h2>
           </div>
 
-          <div className="flex items-center gap-1 bg-[#F1F5F9] dark:bg-[#162338] p-1 rounded-lg text-xs font-medium">
+          <div className="segmented-track">
             <button
               onClick={() => updateConstraint({ mode: 'MIN_RESOURCE' })}
-              className={`px-3 py-1.5 rounded-md transition-colors ${
-                constraints.mode === 'MIN_RESOURCE'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              className={`segmented-item ${
+                constraints.mode === 'MIN_RESOURCE' ? 'segmented-item-active' : ''
               }`}
             >
               Mode 1: Minimum Counters
             </button>
             <button
               onClick={() => updateConstraint({ mode: 'BALANCED_EFFICIENCY' })}
-              className={`px-3 py-1.5 rounded-md transition-colors ${
-                constraints.mode === 'BALANCED_EFFICIENCY'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              className={`segmented-item ${
+                constraints.mode === 'BALANCED_EFFICIENCY' ? 'segmented-item-active' : ''
               }`}
             >
               Mode 2: Balanced Cost
@@ -71,7 +67,7 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
         {/* Row 1: Queue Demand & Server Search Range */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-xs num-tabular">
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Arrival Rate (<MathSymbol symbol="\lambda" />)
             </label>
             <input
@@ -84,13 +80,13 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                 const v = Number(e.target.value);
                 if (Number.isFinite(v) && v > 0) onChangeParams({ ...params, lambda_rate: Math.min(300, v) });
               }}
-              className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+              className="field-input w-full h-9 px-3 font-mono font-semibold"
             />
             <span className="text-[11px] text-slate-400 mt-1 block">cust / hr</span>
           </div>
 
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Service Rate (<MathSymbol symbol="\mu" />)
             </label>
             <input
@@ -103,13 +99,13 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                 const v = Number(e.target.value);
                 if (Number.isFinite(v) && v > 0) onChangeParams({ ...params, mu_rate: Math.min(200, v) });
               }}
-              className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+              className="field-input w-full h-9 px-3 font-mono font-semibold"
             />
             <span className="text-[11px] text-slate-400 mt-1 block">cust / hr / counter</span>
           </div>
 
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Available Counters (<span className="font-mono">c</span>)
             </label>
             <input
@@ -122,13 +118,13 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                 const v = Number(e.target.value);
                 if (Number.isFinite(v) && v >= 1) onChangeParams({ ...params, c_servers: Math.min(50, Math.round(v)) });
               }}
-              className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+              className="field-input w-full h-9 px-3 font-mono font-semibold"
             />
             <span className="text-[11px] text-slate-400 mt-1 block">Current baseline</span>
           </div>
 
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Min Counters
             </label>
             <input
@@ -140,13 +136,13 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                 const v = Math.max(1, Math.min(constraints.max_servers, Math.round(Number(e.target.value) || 1)));
                 updateConstraint({ min_servers: v });
               }}
-              className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+              className="field-input w-full h-9 px-3 font-mono font-semibold"
             />
             <span className="text-[11px] text-slate-400 mt-1 block">Search lower bound</span>
           </div>
 
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Max Counters
             </label>
             <input
@@ -158,16 +154,16 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                 const v = Math.max(constraints.min_servers, Math.min(50, Math.round(Number(e.target.value) || 12)));
                 updateConstraint({ max_servers: v });
               }}
-              className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+              className="field-input w-full h-9 px-3 font-mono font-semibold"
             />
             <span className="text-[11px] text-slate-400 mt-1 block">Search upper cap</span>
           </div>
         </div>
 
         {/* Row 2: SLA & Economic Parameters */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs num-tabular pt-2 border-t border-slate-100 dark:border-slate-800/80">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs num-tabular pt-3 border-t border-slate-100 dark:border-white/[0.06]">
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Waiting-Time Target (SLA)
             </label>
             <div className="relative">
@@ -182,15 +178,15 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                     target_max_wait_time_minutes: Math.max(0.5, Number(e.target.value) || 0.5)
                   })
                 }
-                className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+                className="field-input w-full h-9 pl-3 pr-11 font-mono font-semibold"
               />
-              <span className="absolute right-3 top-2 text-slate-400 font-mono">min</span>
+              <span className="absolute right-3 top-2.5 text-[11px] text-slate-400 font-mono">min</span>
             </div>
             <span className="text-[11px] text-slate-400 mt-1 block">Max acceptable <MathSymbol symbol="W_q" /></span>
           </div>
 
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Utilization Ceiling
             </label>
             <div className="relative">
@@ -205,15 +201,15 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                     max_acceptable_utilization_percent: Math.min(98, Math.max(30, Number(e.target.value) || 85))
                   })
                 }
-                className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+                className="field-input w-full h-9 pl-3 pr-8 font-mono font-semibold"
               />
-              <span className="absolute right-3 top-2 text-slate-400 font-mono">%</span>
+              <span className="absolute right-3 top-2.5 text-[11px] text-slate-400 font-mono">%</span>
             </div>
             <span className="text-[11px] text-slate-400 mt-1 block">Keeps <MathSymbol symbol="\rho" /> below congestion knee</span>
           </div>
 
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Counter Operating Cost
             </label>
             <div className="relative">
@@ -225,15 +221,15 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                 onChange={(e) =>
                   updateConstraint({ cost_per_counter_hour: Math.max(0, Number(e.target.value) || 0) })
                 }
-                className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+                className="field-input w-full h-9 pl-3 pr-12 font-mono font-semibold"
               />
-              <span className="absolute right-3 top-2 text-slate-400 font-mono">$/hr</span>
+              <span className="absolute right-3 top-2.5 text-[11px] text-slate-400 font-mono">$/hr</span>
             </div>
             <span className="text-[11px] text-slate-400 mt-1 block">Staff wage + workstation cost</span>
           </div>
 
           <div>
-            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1">
+            <label className="text-slate-600 dark:text-slate-300 font-medium block mb-1.5">
               Customer Wait Penalty
             </label>
             <div className="relative">
@@ -245,16 +241,16 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                 onChange={(e) =>
                   updateConstraint({ cost_per_customer_wait_hour: Math.max(0, Number(e.target.value) || 0) })
                 }
-                className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white"
+                className="field-input w-full h-9 pl-3 pr-12 font-mono font-semibold"
               />
-              <span className="absolute right-3 top-2 text-slate-400 font-mono">$/hr</span>
+              <span className="absolute right-3 top-2.5 text-[11px] text-slate-400 font-mono">$/hr</span>
             </div>
             <span className="text-[11px] text-slate-400 mt-1 block">Per customer-hour in queue</span>
           </div>
         </div>
 
         {/* Objective Function Explanation + Apply Button */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
           <div className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 max-w-2xl">
             <Info className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
             <span>
@@ -280,7 +276,7 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
 
           <button
             onClick={() => onRunOptimization(constraints)}
-            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition-colors flex items-center gap-2"
+            className="btn-primary h-9 px-4"
           >
             <span>Run Optimization</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -293,7 +289,7 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
         <div className="panel-card p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
+              <div className="w-10 h-10 rounded-xl bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
                 <Award className="w-5 h-5" />
               </div>
               <div>
@@ -302,16 +298,16 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                     Optimization Result
                   </span>
                   <span
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded font-medium ${
+                    className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-medium ${
                       optimizerResult.is_recommendation_feasible
-                        ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300'
-                        : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                        ? 'bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300'
+                        : 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300'
                     }`}
                   >
                     {optimizerResult.is_recommendation_feasible ? 'All Constraints Satisfied' : 'Best Stable Fallback'}
                   </span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mt-0.5">
+                <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-white mt-0.5">
                   Recommended Allocation: {optimizerResult.recommended_counters} Active Counters
                 </h3>
               </div>
@@ -320,7 +316,7 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
             {optimizerResult.recommended_counters !== optimizerResult.current_counters && (
               <button
                 onClick={() => onApplyRecommendation(optimizerResult.recommended_counters)}
-                className="py-2 px-4 rounded-lg bg-teal-700 hover:bg-teal-600 text-white font-medium text-xs flex items-center gap-2 transition-colors"
+                className="btn-secondary h-9 px-4 border-teal-600/25 dark:border-teal-500/30 bg-teal-50/80 dark:bg-teal-500/10 text-teal-700 dark:text-teal-300 hover:bg-teal-100/80 dark:hover:bg-teal-500/20"
               >
                 <span>Apply {optimizerResult.recommended_counters} Counters</span>
                 <CheckCircle2 className="w-4 h-4" />
@@ -328,12 +324,12 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono num-tabular">
-            <div className="panel-well p-4 space-y-1">
+          <div className="panel-well grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/70 dark:divide-white/[0.06] text-xs font-mono num-tabular">
+            <div className="p-4 space-y-1">
               <span className="text-[11px] font-sans text-slate-500 dark:text-slate-400 block">
                 Expected Wait (<MathSymbol symbol="W_q" />)
               </span>
-              <div className="flex items-baseline justify-between">
+              <div className="flex items-baseline justify-between gap-2">
                 <span className="text-slate-400 line-through">
                   {optimizerResult.current_metrics.wq_minutes !== null
                     ? `${optimizerResult.current_metrics.wq_minutes.toFixed(2)}m`
@@ -350,11 +346,11 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
               </span>
             </div>
 
-            <div className="panel-well p-4 space-y-1">
+            <div className="p-4 space-y-1">
               <span className="text-[11px] font-sans text-slate-500 dark:text-slate-400 block">
                 Queue Backlog (<MathSymbol symbol="L_q" />)
               </span>
-              <div className="flex items-baseline justify-between">
+              <div className="flex items-baseline justify-between gap-2">
                 <span className="text-slate-400 line-through">
                   {optimizerResult.current_metrics.lq !== null
                     ? `${optimizerResult.current_metrics.lq.toFixed(2)}`
@@ -371,11 +367,11 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
               </span>
             </div>
 
-            <div className="panel-well p-4 space-y-1">
+            <div className="p-4 space-y-1">
               <span className="text-[11px] font-sans text-slate-500 dark:text-slate-400 block">
                 Server Utilization (<MathSymbol symbol="\rho" />)
               </span>
-              <div className="flex items-baseline justify-between">
+              <div className="flex items-baseline justify-between gap-2">
                 <span className="text-slate-400">
                   {optimizerResult.current_metrics.traffic_intensity_percent.toFixed(1)}%
                 </span>
@@ -388,11 +384,11 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
               </span>
             </div>
 
-            <div className="panel-well p-4 space-y-1">
+            <div className="p-4 space-y-1">
               <span className="text-[11px] font-sans text-slate-500 dark:text-slate-400 block">
                 Staffing Cost
               </span>
-              <div className="flex items-baseline justify-between">
+              <div className="flex items-baseline justify-between gap-2">
                 <span className="text-slate-400">
                   ${(optimizerResult.current_counters * constraints.cost_per_counter_hour).toFixed(0)}/hr
                 </span>
@@ -425,9 +421,9 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
       {/* Full Evaluation Matrix */}
       {optimizerResult && (
         <div className="panel-card p-5 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100 dark:border-white/[0.06]">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                 Candidate Counter Evaluation Matrix
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -441,7 +437,7 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono num-tabular">
-              <thead className="bg-[#F1F5F9] dark:bg-[#162338] text-slate-600 dark:text-slate-300">
+              <thead className="bg-slate-50/90 dark:bg-white/[0.03] text-slate-600 dark:text-slate-300">
                 <tr>
                   <th className="py-2.5 px-3 rounded-tl-lg">Counters</th>
                   <th className="py-2.5 px-3">Stability</th>
@@ -455,7 +451,7 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                   <th className="py-2.5 px-3 rounded-tr-lg">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {optimizerResult.evaluations.map((row) => {
                   const isCurrent = row.servers === optimizerResult.current_counters;
                   const isRecommended = row.servers === optimizerResult.recommended_counters;
@@ -464,21 +460,21 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                       key={row.servers}
                       className={`transition-colors ${
                         isRecommended
-                          ? 'bg-teal-50/60 dark:bg-teal-950/25 font-semibold'
+                          ? 'bg-teal-50/60 dark:bg-teal-500/[0.08] font-semibold'
                           : isCurrent
-                          ? 'bg-amber-50/60 dark:bg-amber-950/20'
-                          : 'hover:bg-slate-50/80 dark:hover:bg-[#162338]/50'
+                          ? 'bg-amber-50/60 dark:bg-amber-500/[0.07]'
+                          : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.02]'
                       }`}
                     >
                       <td className="py-2.5 px-3 text-slate-900 dark:text-white flex items-center gap-1.5">
                         <span>{row.servers}</span>
                         {isRecommended && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-teal-700 text-white font-sans">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 font-sans font-semibold">
                             Optimal
                           </span>
                         )}
                         {isCurrent && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-600 text-white font-sans">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-sans font-semibold">
                             Current
                           </span>
                         )}
@@ -532,7 +528,7 @@ export const ResourceOptimizer: React.FC<ResourceOptimizerProps> = ({
                       <td className="py-2.5 px-3 font-sans">
                         <button
                           onClick={() => onApplyRecommendation(row.servers)}
-                          className="px-2.5 py-1 rounded bg-[#F1F5F9] hover:bg-slate-200 dark:bg-[#162338] dark:hover:bg-[#1D2E49] text-slate-700 dark:text-slate-200 text-[11px] font-medium transition-colors"
+                          className="btn-secondary h-7 px-2.5 text-[11px]"
                         >
                           Select
                         </button>

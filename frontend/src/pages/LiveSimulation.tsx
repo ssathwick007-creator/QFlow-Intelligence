@@ -93,6 +93,7 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
       (3600.0 / Math.max(0.1, cfg.lambda_rate)) *
       (cfg.poisson_arrivals ? -Math.log(Math.max(1e-7, rng())) : 1.0);
     return {
+      seed: cfg.seed ?? 42,
       rng,
       clockMin: 0,
       queue: [] as VisualCustomer[],
@@ -125,6 +126,10 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
   const executeSimulationStep = useCallback(
     (dtSec: number) => {
       const state = simState.current;
+      if (state.clockMin === 0 && state.seed !== (config.seed ?? 42)) {
+        state.seed = config.seed ?? 42;
+        state.rng = createSeededRng(state.seed);
+      }
       state.counters = syncCountersLength(state.counters, config.c_servers);
       if (state.clockMin >= config.duration_minutes) {
         setIsRunning(false);
@@ -275,7 +280,7 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
       setLiveAvgWaitMin(state.waitSampleCount > 0 ? state.waitTimeSumMin / state.waitSampleCount : 0);
       setLiveTimeSeries([...state.timeSeries]);
     },
-    [config.c_servers, config.lambda_rate, config.mu_rate, config.poisson_arrivals, config.exponential_service, config.duration_minutes]
+    [config.c_servers, config.lambda_rate, config.mu_rate, config.poisson_arrivals, config.exponential_service, config.duration_minutes, config.seed]
   );
 
   useEffect(() => {
@@ -393,9 +398,9 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
         </div>
 
         <div className="lg:col-span-4 panel-card p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800/80">
+          <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-white/[0.06]">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                 Theoretical vs. Simulated DES
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -405,15 +410,15 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
             <button
               onClick={handleRunFullBatch}
               disabled={isComputingBatch}
-              className="p-2 rounded-lg bg-[#F1F5F9] hover:bg-slate-200/80 dark:bg-[#162338] dark:hover:bg-[#1D2E49] text-blue-600 dark:text-blue-400 disabled:opacity-50 transition-colors"
+              className="btn-secondary h-8 w-8 px-0 text-blue-600 dark:text-blue-400 disabled:opacity-50"
               title="Re-run backend DES benchmark"
             >
-              <RefreshCw className={`w-4 h-4 ${isComputingBatch ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isComputingBatch ? 'animate-spin' : ''}`} />
             </button>
           </div>
 
-          <div className="space-y-3 font-mono text-xs num-tabular">
-            <div className="panel-well p-3.5 space-y-1.5">
+          <div className="panel-well overflow-hidden divide-y divide-slate-200/70 dark:divide-white/[0.06] font-mono text-xs num-tabular">
+            <div className="p-3.5 space-y-1.5">
               <span className="text-[11px] font-sans font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 Avg Waiting Time (<MathSymbol symbol="W_q" />)
               </span>
@@ -431,7 +436,7 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
               </div>
             </div>
 
-            <div className="panel-well p-3.5 space-y-1.5">
+            <div className="p-3.5 space-y-1.5">
               <span className="text-[11px] font-sans font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 Average Queue Length (<MathSymbol symbol="L_q" />)
               </span>
@@ -449,7 +454,7 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
               </div>
             </div>
 
-            <div className="panel-well p-3.5 space-y-1.5">
+            <div className="p-3.5 space-y-1.5">
               <span className="text-[11px] font-sans font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 Utilization (<MathSymbol symbol="\rho" />)
               </span>
@@ -476,11 +481,11 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
 
       {/* Discrete Event Audit Trail */}
       {batchResult && batchResult.recent_events.length > 0 && (
-        <div className="panel-card p-5 sm:p-6 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+        <div className="panel-card p-5 sm:p-6 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
             <div className="flex items-center gap-2">
               <Table className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                 Discrete-Event Customer Log (Recent Completed)
               </h3>
             </div>
@@ -491,7 +496,7 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono num-tabular">
-              <thead className="bg-[#F1F5F9] dark:bg-[#162338] text-slate-600 dark:text-slate-300">
+              <thead className="bg-slate-50/90 dark:bg-white/[0.03] text-slate-600 dark:text-slate-300">
                 <tr>
                   <th className="py-2.5 px-3 rounded-tl-lg">Customer</th>
                   <th className="py-2.5 px-3">Arrival</th>
@@ -502,9 +507,9 @@ export const LiveSimulation: React.FC<LiveSimulationProps> = ({
                   <th className="py-2.5 px-3 rounded-tr-lg">Counter</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {batchResult.recent_events.slice(0, 10).map((ev) => (
-                  <tr key={ev.customer_id} className="hover:bg-slate-50/80 dark:hover:bg-[#162338]/60 transition-colors">
+                  <tr key={ev.customer_id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
                     <td className="py-2.5 px-3 text-blue-600 dark:text-blue-300 font-semibold">#{ev.customer_id}</td>
                     <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">{ev.arrival_time.toFixed(2)}m</td>
                     <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">{ev.service_start_time.toFixed(2)}m</td>

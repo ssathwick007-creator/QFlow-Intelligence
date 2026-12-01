@@ -12,7 +12,6 @@ import {
   Percent,
   Layers,
   TrendingUp,
-  AlertCircle,
   Sparkles,
   ArrowRight,
   CheckCircle2,
@@ -53,13 +52,16 @@ export const Overview: React.FC<OverviewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* System Operating Health Panel */}
-      <section className="panel-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      {/* Architectural System Health Strip */}
+      <section className="panel-card p-5 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-2 max-w-2xl">
           <div className="flex flex-wrap items-center gap-3">
             <StatusBadge status={metrics.status} size="lg" />
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 num-tabular">
-              Offered Load: <strong className="text-slate-800 dark:text-slate-200">{metrics.offered_load.toFixed(2)} Erlangs</strong>
+            <span className="text-xs text-slate-500 dark:text-slate-400 num-tabular">
+              Offered Load{' '}
+              <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 ml-1">
+                {metrics.offered_load.toFixed(2)} Erlangs
+              </span>
             </span>
           </div>
           <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -67,28 +69,28 @@ export const Overview: React.FC<OverviewProps> = ({
           </p>
         </div>
 
-        {/* Demand vs Capacity Bar */}
-        <div className="lg:w-80 space-y-2 flex-shrink-0">
+        {/* Capacity & Load Meter */}
+        <div className="lg:w-80 lg:border-l lg:border-slate-100 dark:lg:border-white/[0.06] lg:pl-6 space-y-2 flex-shrink-0">
           <div className="flex items-center justify-between text-xs num-tabular">
-            <span className="text-slate-500 dark:text-slate-400 font-medium">Demand vs. Capacity</span>
-            <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
-              {metrics.lambda_rate.toFixed(1)} / {metrics.total_capacity.toFixed(1)} cust/hr
+            <span className="text-slate-500 dark:text-slate-400 font-medium">Demand / Capacity</span>
+            <span className="font-mono font-semibold text-slate-800 dark:text-slate-100">
+              {metrics.lambda_rate.toFixed(1)} / {metrics.total_capacity.toFixed(1)} <span className="text-slate-400 font-normal">/hr</span>
             </span>
           </div>
-          <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-[#162338] overflow-hidden">
+          <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-white/[0.07] overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-300 ${barColor}`}
               style={{ width: `${capacityRatioPct}%` }}
             />
           </div>
-          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 num-tabular">
-            <span>Utilization: {metrics.traffic_intensity_percent.toFixed(1)}%</span>
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 num-tabular font-mono">
+            <span>Util: {metrics.traffic_intensity_percent.toFixed(1)}%</span>
             <span>Throughput: {metrics.throughput.toFixed(1)}/hr</span>
           </div>
         </div>
       </section>
 
-      {/* Tier 1: Primary Decision KPIs (4 Core Indicators) */}
+      {/* Tier 1: Primary Decision KPIs */}
       <section aria-label="Primary congestion metrics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
           tier="primary"
@@ -150,8 +152,11 @@ export const Overview: React.FC<OverviewProps> = ({
         />
       </section>
 
-      {/* Tier 2: Supporting Operational Flow Rates (Compact Strip) */}
-      <section aria-label="Supporting flow rates" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      {/* Tier 2: Unified Segmented Secondary Telemetry Strip */}
+      <section
+        aria-label="Supporting flow rates"
+        className="panel-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-white/[0.06]"
+      >
         <MetricCard
           tier="secondary"
           label="Arrival Rate"
@@ -201,7 +206,7 @@ export const Overview: React.FC<OverviewProps> = ({
         />
       </section>
 
-      {/* Telemetry Chart & Counter Distribution */}
+      {/* Telemetry Chart & Hairline Counter Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-8">
           <PerformanceChart
@@ -213,24 +218,23 @@ export const Overview: React.FC<OverviewProps> = ({
           />
         </div>
 
-        {/* Counter Utilization & Simulated Workload */}
         <div className="lg:col-span-4 panel-card p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800/80">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  Counter Workload Distribution
+                  Counter Workload
                 </h3>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  {counterStats.length > 0 ? 'Theoretical rate & 60m DES served count' : 'Steady-state channel allocation'}
+                  {counterStats.length > 0 ? '60m DES empirical channel load' : 'Steady-state allocation'}
                 </p>
               </div>
-              <span className="text-xs font-mono font-medium text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-md">
+              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 {metrics.c_servers} Active
               </span>
             </div>
 
-            <div className="space-y-2.5 max-h-[260px] overflow-y-auto overscroll-contain pr-1">
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06] max-h-[310px] overflow-y-auto overscroll-contain pr-1">
               {Array.from({ length: metrics.c_servers }).map((_, idx) => {
                 const counterNum = idx + 1;
                 const stat = counterStats[idx];
@@ -240,33 +244,37 @@ export const Overview: React.FC<OverviewProps> = ({
                   : utilPct >= 85
                   ? 'bg-amber-500'
                   : 'bg-teal-500';
+                const dotColor = !metrics.is_stable ? 'bg-rose-500' : 'bg-teal-500';
 
                 return (
-                  <div key={counterNum} className="panel-well p-3 space-y-1.5">
+                  <div key={counterNum} className="py-3 first:pt-1 last:pb-1 space-y-1.5">
                     <div className="flex items-center justify-between text-xs num-tabular">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-semibold text-slate-800 dark:text-slate-100">
+                        <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} aria-hidden="true" />
+                        <span className="font-medium text-slate-800 dark:text-slate-100">
                           Counter {counterNum}
                         </span>
-                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white dark:bg-[#0B1220] text-slate-500 dark:text-slate-400">
-                          {metrics.is_stable ? 'Active' : 'Saturated'}
+                        <span className="text-[11px] text-slate-400 font-mono">
+                          {metrics.mu_rate}/hr
                         </span>
                       </div>
-                      <span className="font-mono font-semibold text-slate-700 dark:text-slate-200">
-                        {utilPct.toFixed(1)}%
-                      </span>
+                      <div className="flex items-center gap-2.5 font-mono">
+                        {stat && (
+                          <span className="text-[11px] text-slate-400">
+                            {stat.customers_served} served
+                          </span>
+                        )}
+                        <span className="font-semibold text-slate-900 dark:text-slate-100 w-12 text-right">
+                          {utilPct.toFixed(1)}%
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="w-full bg-slate-200/80 dark:bg-[#0B1220] rounded-full h-1.5 overflow-hidden">
+                    <div className="w-full bg-slate-100 dark:bg-white/[0.06] rounded-full h-1.5 overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${utilColor}`}
                         style={{ width: `${Math.min(100, utilPct)}%` }}
                       />
-                    </div>
-
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono num-tabular">
-                      <span>Cap: {metrics.mu_rate}/hr</span>
-                      <span>{stat ? `Served: ${stat.customers_served} (1hr)` : 'FCFS channel'}</span>
                     </div>
                   </div>
                 );
@@ -274,79 +282,75 @@ export const Overview: React.FC<OverviewProps> = ({
             </div>
           </div>
 
-          <button
-            onClick={onNavigateToSimulation}
-            className="w-full py-2 px-3.5 rounded-lg bg-[#F1F5F9] hover:bg-slate-200/80 dark:bg-[#162338] dark:hover:bg-[#1D2E49] text-slate-800 dark:text-slate-200 text-xs font-medium flex items-center justify-center gap-2 transition-colors"
-          >
+          <button onClick={onNavigateToSimulation} className="btn-secondary w-full">
             <Play className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>Inspect Live Visual Simulation</span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+            <span>Open Live Simulation</span>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-400 ml-auto" />
           </button>
         </div>
       </div>
 
-      {/* Diagnostic Insights & Resource Recommendation */}
+      {/* Diagnostics & Resource Recommendation */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 panel-card p-5 sm:p-6 space-y-3.5">
-          <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+        <div className="lg:col-span-7 panel-card p-5 sm:p-6 space-y-3">
+          <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
             <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
             <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-              System Diagnostics & Mathematical Insights
+              System Diagnostics &amp; Insights
             </h3>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
             {insights.length > 0 ? (
               insights.map((ins, i) => (
                 <div
                   key={i}
-                  className="panel-well p-3.5 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5 leading-relaxed"
+                  className="py-3 first:pt-1 last:pb-1 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5 leading-relaxed"
                 >
-                  <AlertCircle className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" aria-hidden="true" />
                   <span>{ins}</span>
                 </div>
               ))
             ) : (
-              <div className="text-xs text-slate-500 py-4 text-center">Calculating diagnostics...</div>
+              <div className="text-xs text-slate-400 py-4 text-center">Calculating diagnostics...</div>
             )}
           </div>
         </div>
 
-        {/* Optimization Recommendation Card */}
         <div className="lg:col-span-5 panel-card p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  Resource Allocation Recommendation
+                  Staffing Recommendation
                 </h3>
               </div>
               {optimizerResult && (
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-medium">
-                  {optimizerResult.recommended_counters === optimizerResult.current_counters ? 'Optimal' : 'Actionable'}
+                <span className="text-[11px] font-mono text-teal-700 dark:text-teal-300 bg-teal-500/10 px-2 py-0.5 rounded">
+                  {optimizerResult.recommended_counters === optimizerResult.current_counters ? 'Optimal' : 'Suggested'}
                 </span>
               )}
             </div>
 
             {optimizerResult ? (
               <div className="space-y-3.5">
-                <div className="grid grid-cols-2 gap-3 text-center num-tabular">
-                  <div className="panel-well p-3">
+                <div className="panel-well grid grid-cols-2 divide-x divide-slate-200/70 dark:divide-white/[0.07] text-center num-tabular">
+                  <div className="p-3">
                     <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Current</span>
-                    <span className="text-2xl font-bold font-mono text-slate-800 dark:text-slate-100">
+                    <span className="text-2xl font-semibold font-mono text-slate-800 dark:text-slate-100">
                       {optimizerResult.current_counters}
                     </span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5 font-mono">
+                    <span className="text-[11px] text-slate-400 block mt-0.5 font-mono">
                       {optimizerResult.current_metrics.wq_minutes !== null
                         ? `${optimizerResult.current_metrics.wq_minutes.toFixed(2)}m wait`
                         : 'Unstable'}
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/50">
-                    <span className="text-[11px] text-blue-700 dark:text-blue-300 font-medium block">Recommended</span>
-                    <span className="text-2xl font-bold font-mono text-blue-700 dark:text-blue-300">
+                  <div className="p-3">
+                    <span className="text-[11px] text-blue-600 dark:text-blue-400 font-medium block">Recommended</span>
+                    <span className="text-2xl font-semibold font-mono text-blue-600 dark:text-blue-400">
                       {optimizerResult.recommended_counters}
                     </span>
                     <span className="text-[11px] text-teal-700 dark:text-teal-300 font-medium block mt-0.5 font-mono">
@@ -377,15 +381,12 @@ export const Overview: React.FC<OverviewProps> = ({
             {optimizerResult && optimizerResult.recommended_counters !== optimizerResult.current_counters && (
               <button
                 onClick={() => onApplyRecommendation(optimizerResult.recommended_counters)}
-                className="flex-1 py-2 px-3 rounded-lg bg-teal-700 hover:bg-teal-600 text-white font-medium text-xs transition-colors"
+                className="btn-secondary flex-1 border-teal-600/25 text-teal-700 dark:text-teal-300"
               >
                 Apply {optimizerResult.recommended_counters} Counters
               </button>
             )}
-            <button
-              onClick={onNavigateToOptimizer}
-              className="flex-1 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-colors"
-            >
+            <button onClick={onNavigateToOptimizer} className="btn-primary flex-1">
               <span>Open Optimizer</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>

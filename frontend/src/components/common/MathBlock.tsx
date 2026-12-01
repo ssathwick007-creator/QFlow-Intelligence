@@ -49,7 +49,7 @@ export const MathBlock: React.FC<MathBlockProps> = ({ steps }) => {
   };
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-2">
       {steps.map((step, idx) => {
         const isExpanded = expandedIndex === idx;
         const isRaw = showRawLatex[idx] ?? false;
@@ -57,29 +57,29 @@ export const MathBlock: React.FC<MathBlockProps> = ({ steps }) => {
         return (
           <div
             key={idx}
-            className="border border-slate-200/80 dark:border-slate-800 rounded-lg bg-white dark:bg-[#111C2E] overflow-hidden transition-colors"
+            className="border border-slate-200/80 dark:border-white/[0.07] rounded-xl bg-white dark:bg-[#0F172A] overflow-hidden transition-colors"
           >
             <button
               type="button"
               onClick={() => setExpandedIndex(isExpanded ? null : idx)}
               aria-expanded={isExpanded}
-              className="w-full px-4 py-3 bg-[#F8FAFC] dark:bg-[#162338]/70 flex items-center justify-between gap-3 text-left hover:bg-slate-100/80 dark:hover:bg-[#162338] transition-colors"
+              className="w-full px-4 py-3 bg-slate-50/70 dark:bg-white/[0.025] flex items-center justify-between gap-3 text-left hover:bg-slate-100/70 dark:hover:bg-white/[0.045] transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-6 h-6 rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-mono text-xs flex items-center justify-center font-semibold flex-shrink-0">
+                <span className="w-6 h-6 rounded-md bg-blue-500/10 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-mono text-[11px] flex items-center justify-center font-semibold flex-shrink-0">
                   {idx + 1}
                 </span>
                 <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2 truncate">
                   <span className="truncate">{step.name}</span>
                   <MathSymbol
                     symbol={step.symbol}
-                    className="text-blue-600 dark:text-blue-300 text-[11px] px-1.5 py-0.5 rounded bg-blue-50/70 dark:bg-blue-950/60 flex-shrink-0"
+                    className="text-blue-600 dark:text-blue-300 text-[11px] px-1.5 py-0.5 rounded bg-blue-50/80 dark:bg-blue-500/10 flex-shrink-0"
                   />
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5 flex-shrink-0">
-                <span className="font-mono text-xs font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 px-2.5 py-0.5 rounded-md num-tabular">
+                <span className="font-mono text-xs font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-500/10 px-2.5 py-0.5 rounded-md num-tabular">
                   {step.result_formatted}
                 </span>
                 {isExpanded ? (
@@ -91,11 +91,12 @@ export const MathBlock: React.FC<MathBlockProps> = ({ steps }) => {
             </button>
 
             {isExpanded && (
-              <div className="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div className="p-4 border-t border-slate-100 dark:border-white/[0.06] space-y-3">
                 <div className="flex justify-end">
                   <button
+                    type="button"
                     onClick={(e) => toggleRawMode(idx, e)}
-                    className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#F1F5F9] dark:bg-[#162338] text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-colors"
+                    className="btn-secondary h-7 px-2.5 text-[11px] font-mono"
                   >
                     {isRaw ? (
                       <>
@@ -129,8 +130,9 @@ export const MathBlock: React.FC<MathBlockProps> = ({ steps }) => {
                       {isRaw ? step.substitution_latex : formatReadableMath(step.substitution_latex)}
                     </div>
                     <button
+                      type="button"
                       onClick={() => handleCopy(step.substitution_latex, idx)}
-                      className="absolute top-2.5 right-2.5 p-1.5 rounded-md bg-white dark:bg-[#111C2E] border border-slate-200/80 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                      className="absolute top-2.5 right-2.5 p-1.5 rounded-md bg-white dark:bg-[#0F172A] border border-slate-200/80 dark:border-white/[0.08] text-slate-500 hover:text-slate-900 dark:hover:text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
                       title="Copy formula"
                     >
                       {copiedIndex === idx ? (
@@ -142,7 +144,7 @@ export const MathBlock: React.FC<MathBlockProps> = ({ steps }) => {
                   </div>
                 </div>
 
-                <div className="text-xs text-slate-600 dark:text-slate-300 bg-blue-50/50 dark:bg-blue-950/20 p-3 rounded-lg border border-blue-100/80 dark:border-blue-900/40 leading-relaxed">
+                <div className="text-xs text-slate-600 dark:text-slate-300 bg-blue-50/50 dark:bg-blue-500/[0.06] p-3 rounded-lg border border-blue-200/60 dark:border-blue-500/20 leading-relaxed">
                   <span className="text-slate-900 dark:text-slate-100 font-semibold">Interpretation: </span>
                   {step.explanation}
                 </div>

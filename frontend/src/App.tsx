@@ -130,7 +130,9 @@ export function App() {
   }, [params, optimizerConstraints]);
 
   // Debounced 60-min DES Telemetry Sync for Overview & Counter Distribution
+  // Skipped when already inside LiveSimulation tab, which manages its own duration/seed DES calls
   useEffect(() => {
+    if (currentSection === 'simulation') return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
@@ -158,7 +160,7 @@ export function App() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [params.lambda_rate, params.mu_rate, params.c_servers]);
+  }, [params.lambda_rate, params.mu_rate, params.c_servers, currentSection]);
 
   const handleManualParamsChange = (next: QueueParameters) => {
     setParams(next);
@@ -195,7 +197,7 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F6F8FB] dark:bg-[#0B1220] text-slate-900 dark:text-slate-100 font-sans transition-colors">
+    <div className="flex min-h-screen bg-[#F8FAFC] dark:bg-[#090E1A] text-slate-900 dark:text-slate-100 font-sans transition-colors">
       <Sidebar
         currentSection={currentSection}
         onSelectSection={(sec) => {

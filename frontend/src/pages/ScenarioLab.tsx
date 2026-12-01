@@ -129,7 +129,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleResetAll}
-            className="py-2 px-3 rounded-lg bg-[#F1F5F9] hover:bg-slate-200/80 dark:bg-[#162338] dark:hover:bg-[#1D2E49] text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
+            className="btn-secondary h-8 px-3"
             title="Reset scenarios to baseline pair"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
           {scenarios.length < 6 && (
             <button
               onClick={handleAddScenario}
-              className="py-2 px-3.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium flex items-center gap-1.5 transition-colors"
+              className="btn-primary h-8 px-3.5"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>New Scenario</span>
@@ -155,10 +155,14 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
       )}
 
       {/* Scenario Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div
+        className={`grid grid-cols-1 gap-4 ${
+          scenarios.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'
+        }`}
+      >
         {scenarios.map((sc, idx) => (
           <div key={sc.id} className="panel-card p-5 space-y-3.5">
-            <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+            <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-white/[0.06]">
               <div className="flex-1 min-w-0 space-y-1">
                 <input
                   type="text"
@@ -179,7 +183,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                 {scenarios.length < 6 && (
                   <button
                     onClick={() => handleDuplicateScenario(idx)}
-                    className="text-slate-400 hover:text-blue-600 p-1 rounded transition-colors"
+                    className="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 p-1 rounded-md transition-colors"
                     title="Duplicate scenario"
                     aria-label="Duplicate scenario"
                   >
@@ -189,7 +193,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                 {scenarios.length > 2 && (
                   <button
                     onClick={() => handleRemoveScenario(idx)}
-                    className="text-slate-400 hover:text-rose-600 p-1 rounded transition-colors"
+                    className="text-slate-400 hover:text-rose-600 p-1 rounded-md transition-colors"
                     title="Delete scenario"
                     aria-label="Delete scenario"
                   >
@@ -212,7 +216,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                   onChange={(e) =>
                     handleUpdateScenario(idx, { lambda_rate: Math.max(0.5, Number(e.target.value) || 0.5) })
                   }
-                  className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white font-semibold"
+                  className="field-input w-full h-9 px-2.5 font-semibold"
                 />
               </div>
 
@@ -228,7 +232,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                   onChange={(e) =>
                     handleUpdateScenario(idx, { mu_rate: Math.max(0.5, Number(e.target.value) || 0.5) })
                   }
-                  className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white font-semibold"
+                  className="field-input w-full h-9 px-2.5 font-semibold"
                 />
               </div>
 
@@ -244,7 +248,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                   onChange={(e) =>
                     handleUpdateScenario(idx, { c_servers: Math.max(1, Math.round(Number(e.target.value) || 1)) })
                   }
-                  className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white font-semibold"
+                  className="field-input w-full h-9 px-2.5 font-semibold"
                 />
               </div>
 
@@ -260,7 +264,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                   onChange={(e) =>
                     handleUpdateScenario(idx, { cost_per_counter: Math.max(0, Number(e.target.value) || 0) })
                   }
-                  className="w-full bg-[#F1F5F9] dark:bg-[#162338] border border-slate-200/80 dark:border-slate-700/70 rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white font-semibold"
+                  className="field-input w-full h-9 px-2.5 font-semibold"
                 />
               </div>
             </div>
@@ -268,7 +272,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
             {onLoadToWorkspace && (
               <button
                 onClick={() => onLoadToWorkspace(sc)}
-                className="w-full py-1.5 px-3 rounded-lg bg-[#F1F5F9] hover:bg-slate-200/80 dark:bg-[#162338] dark:hover:bg-[#1D2E49] text-slate-700 dark:text-slate-200 text-[11px] font-medium flex items-center justify-center gap-1 transition-colors"
+                className="btn-secondary w-full h-8 text-[11px]"
               >
                 <span>Load into Overview &amp; Analytics</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-blue-500" />
@@ -281,8 +285,8 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
       {/* Comparison Matrix */}
       {comparison && (
         <div className="panel-card p-5 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
+            <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Side-by-Side Performance Matrix
             </h3>
             <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -292,7 +296,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono num-tabular">
-              <thead className="bg-[#F1F5F9] dark:bg-[#162338] text-slate-600 dark:text-slate-300">
+              <thead className="bg-slate-50/90 dark:bg-white/[0.03] text-slate-600 dark:text-slate-300">
                 <tr>
                   <th className="py-2.5 px-3 rounded-tl-lg font-sans">Scenario</th>
                   <th className="py-2.5 px-3">Demand (<MathSymbol symbol="\lambda" />)</th>
@@ -306,14 +310,14 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                   <th className="py-2.5 px-3 rounded-tr-lg font-sans">Highlights</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {comparison.results.map((item) => {
                   const id = item.scenario.id;
                   const isBestWait = id === comparison.best_wait_time_scenario_id && item.metrics.is_stable;
                   const isBestCost = id === comparison.best_cost_scenario_id;
                   const isBestUtil = id === comparison.best_utilization_scenario_id && item.metrics.is_stable;
                   return (
-                    <tr key={id} className="hover:bg-slate-50/80 dark:hover:bg-[#162338]/50 transition-colors">
+                    <tr key={id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
                       <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white font-sans">
                         {item.scenario.name}
                       </td>
@@ -360,17 +364,17 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                       <td className="py-3 px-3 font-sans">
                         <div className="flex flex-wrap gap-1">
                           {isBestWait && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-medium">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 font-medium">
                               Fastest
                             </span>
                           )}
                           {isBestUtil && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-medium">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-medium">
                               Balanced Load
                             </span>
                           )}
                           {isBestCost && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 font-medium">
                               Lowest Cost
                             </span>
                           )}
@@ -389,25 +393,25 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="panel-card p-5 sm:p-6 space-y-3">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Average Waiting Time (<MathSymbol symbol="W_q" />)
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               Unstable scenarios have unbounded wait times and are omitted from finite bars
             </p>
           </div>
-          <div className="h-60 w-full">
+          <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.16)" vertical={false} />
-                <XAxis dataKey="name" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} unit="m" />
+              <BarChart data={chartData} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.12)" vertical={false} />
+                <XAxis dataKey="name" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} interval={0} height={32} />
+                <YAxis width={42} stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} unit="m" />
                 <Tooltip
                   content={({ active, payload, label }) => {
                     if (!active || !payload || !payload.length) return null;
                     const row = payload[0].payload;
                     return (
-                      <div className="bg-white/95 dark:bg-[#111C2E]/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 rounded-lg p-2.5 shadow-lg text-xs num-tabular">
+                      <div className="bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-2.5 shadow-lg text-xs num-tabular">
                         <div className="font-medium text-slate-900 dark:text-white mb-1">{label}</div>
                         <div className="font-mono text-amber-600 dark:text-amber-400">
                           {row.isStable ? `${Number(row.waitTime).toFixed(2)} min` : 'Unstable (∞)'}
@@ -416,7 +420,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                     );
                   }}
                 />
-                <Bar dataKey="waitTime" name="Wait Time (min)" fill="#D97706" radius={[4, 4, 0, 0]} />
+                <Bar isAnimationActive={false} dataKey="waitTime" name="Wait Time (min)" fill="#D97706" fillOpacity={0.9} radius={[5, 5, 0, 0]} maxBarSize={52} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -424,24 +428,24 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
 
         <div className="panel-card p-5 sm:p-6 space-y-3">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-[14px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Counter Utilization (<MathSymbol symbol="\rho" /> %)
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               Values ≥ 100% indicate capacity overload
             </p>
           </div>
-          <div className="h-60 w-full">
+          <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.16)" vertical={false} />
-                <XAxis dataKey="name" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} unit="%" />
+              <BarChart data={chartData} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.12)" vertical={false} />
+                <XAxis dataKey="name" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} interval={0} height={32} />
+                <YAxis width={44} stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} unit="%" />
                 <Tooltip
                   content={({ active, payload, label }) => {
                     if (!active || !payload || !payload.length) return null;
                     return (
-                      <div className="bg-white/95 dark:bg-[#111C2E]/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 rounded-lg p-2.5 shadow-lg text-xs num-tabular">
+                      <div className="bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-2.5 shadow-lg text-xs num-tabular">
                         <div className="font-medium text-slate-900 dark:text-white mb-1">{label}</div>
                         <div className="font-mono text-blue-600 dark:text-blue-300">
                           {Number(payload[0].value).toFixed(1)}% utilization
@@ -450,7 +454,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({ onLoadToWorkspace }) =
                     );
                   }}
                 />
-                <Bar dataKey="utilization" name="Utilization %" fill="#3B82F6" radius={[4, 4, 0, 0]} />
+                <Bar isAnimationActive={false} dataKey="utilization" name="Utilization %" fill="#3B82F6" fillOpacity={0.9} radius={[5, 5, 0, 0]} maxBarSize={52} />
               </BarChart>
             </ResponsiveContainer>
           </div>
