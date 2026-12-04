@@ -86,7 +86,7 @@ API Documentation available at: `http://127.0.0.1:8000/docs`
 ```bash
 cd frontend
 npm install
-npm run devpyth
+npm run devpyth  
 ```
 Open application at: `http://127.0.0.1:5173`
 
